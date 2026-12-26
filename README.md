@@ -106,7 +106,7 @@ The UI passes a bounded request and local agent/document configuration to the se
 | Layer | Implementation |
 | --- | --- |
 | Web application | Next.js App Router, React, TypeScript |
-| UI system | CSS responsive grid, Lucide icons, dark enterprise console |
+| UI system | CSS responsive grid, Lucide icons, BaronDoss.com brand system (original BD logo, charcoal surfaces, blue accent, DM Sans and Manrope) |
 | API | Next.js serverless route handlers, Node.js runtime |
 | Retrieval | Token matching, weighted title/content scoring, source IDs |
 | AI models | Deterministic extraction; optional OpenAI Chat Completions and Anthropic Messages APIs |
@@ -141,7 +141,9 @@ lib/seed.ts                  Synthetic enterprise policies, agents, regression c
 lib/engine.ts                Retrieval, tool fixtures, deterministic execution, scoring
 lib/provider.ts              Secured model provider adapters
 mcp/server.ts                Read-only MCP tooling over stdio
-app/globals.css               Design system and responsive styles
+app/globals.css               BaronDoss.com design tokens and responsive styles
+public/logo-mark.png          Original BD logo from BaronDoss.com
+public/icon.svg               Original BaronDoss.com favicon
 tests/engine.test.ts          Pure-domain tests
 tests/api.test.ts             API contract and authorization tests
 docs/production-schema.sql   Reference multi-tenant PostgreSQL schema

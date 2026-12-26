@@ -1,8 +1,8 @@
-# DossX AI Operations
+# Enterprise AI Operations Platform | Baron Doss
 
-**Enterprise AI operations control plane — a forward-deployed engineering portfolio project by [Baron Doss](https://barondoss.com).**
+**A personal software engineering portfolio project by [Baron Doss](https://barondoss.com), demonstrating forward-deployed AI engineering, enterprise integration, and governed deployment.**
 
-**[Launch the live Vercel demo](https://dossx-ai-operations.vercel.app)** · [GitHub repository](https://github.com/bdoss1/ai_operations)
+**[Launch the live Vercel demo](https://barondoss-ai-operations.vercel.app)** · [GitHub repository](https://github.com/bdoss1/ai_operations)
 
 An interactive sandbox for the lifecycle of an enterprise AI workflow: scope a request, retrieve approved knowledge, run a specialized agent, inspect sources and execution traces, evaluate quality, and require a human decision before consequential recommendations move forward. The project demonstrates the kinds of engineering and customer-delivery decisions an AI Forward Deployed Engineer (FDE) makes when turning a prototype into a governed system.
 
@@ -27,7 +27,7 @@ The hosted sandbox runs without paid AI credentials. It intentionally uses ficti
 
 ## Business problem and use cases
 
-Enterprises often operate with fragmented documentation, ticket queues, inventory systems and manual approval chains. A generic chatbot cannot reliably determine which policy applies, demonstrate why it produced a recommendation, or enforce a governance boundary. DossX approaches this as an operations workflow rather than a chat interface.
+Enterprises often operate with fragmented documentation, ticket queues, inventory systems and manual approval chains. A generic chatbot cannot reliably determine which policy applies, demonstrate why it produced a recommendation, or enforce a governance boundary. This project approaches this as an operations workflow rather than a chat interface.
 
 | Use case | Agent | Grounding / integration | Review |
 | --- | --- | --- | --- |
@@ -177,7 +177,7 @@ The local stdio server uses the Model Context Protocol SDK and exposes three rea
 Run `npm run mcp` from the repository root. For a compatible client's MCP configuration, use an absolute repository path and direct Node invocation:
 
 ```json
-{"mcpServers":{"dossx-sandbox":{"command":"node","args":["--import","tsx","/absolute/path/ai_operations/mcp/server.ts"],"cwd":"/absolute/path/ai_operations"}}}
+{"mcpServers":{"barondoss-sandbox":{"command":"node","args":["--import","tsx","/absolute/path/ai_operations/mcp/server.ts"],"cwd":"/absolute/path/ai_operations"}}}
 ```
 
 The MCP subprocess is local, not a hosted HTTP MCP endpoint. The web application uses the same domain functions directly (no extra network hop). No private connector credentials or mutation tools are exposed.
@@ -222,7 +222,7 @@ These are deterministic smoke/regression checks, not evidence of LLM reliability
 
 ## Persistence and deployment
 
-The public demo stores records in browser `localStorage` under `dossx-ops-v1`. Each browser is isolated; export data before clearing storage. This is convenience storage, not a secure vault. There is no database migration step for this public build.
+The public demo stores records in browser `localStorage` under `barondoss-ops-v1`. Each browser is isolated; export data before clearing storage. This is convenience storage, not a secure vault. There is no database migration step for this public build.
 
 ### Deploy to Vercel
 

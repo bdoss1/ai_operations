@@ -2,6 +2,8 @@
 
 **Enterprise AI operations control plane — a forward-deployed engineering portfolio project by [Baron Doss](https://barondoss.com).**
 
+**[Launch the live Vercel demo](https://dossx-ai-operations.vercel.app)** · [GitHub repository](https://github.com/bdoss1/ai_operations)
+
 An interactive sandbox for the lifecycle of an enterprise AI workflow: scope a request, retrieve approved knowledge, run a specialized agent, inspect sources and execution traces, evaluate quality, and require a human decision before consequential recommendations move forward. The project demonstrates the kinds of engineering and customer-delivery decisions an AI Forward Deployed Engineer (FDE) makes when turning a prototype into a governed system.
 
 The hosted sandbox runs without paid AI credentials. It intentionally uses fictional knowledge and connector records, browser-isolated storage, and deterministic answers by default. It is **not an enterprise production service or an autonomous action system**.
@@ -141,6 +143,7 @@ lib/provider.ts              Secured model provider adapters
 mcp/server.ts                Read-only MCP tooling over stdio
 app/globals.css               Design system and responsive styles
 tests/engine.test.ts          Pure-domain tests
+tests/api.test.ts             API contract and authorization tests
 docs/production-schema.sql   Reference multi-tenant PostgreSQL schema
 .github/workflows/ci.yml     Typecheck, tests, build
 ```
@@ -200,7 +203,9 @@ Accepts JSON `{ "docs": [...] }`. Runs the fixed regression suite against suppli
 
 ## Evaluation strategy
 
-`npm test` checks relevant source ranking, missing-evidence behavior, approval state, read-only response mode, read-only fixture connectors, validation and seeded regression cases. The in-product evaluation suite covers incident response time, enterprise support SLA, procurement approval, inventory replenishment and secure access policy. It passes only when the expected source is retrieved and every required answer term appears.
+`npm test` runs 12 domain and API contract tests. It checks relevant source ranking, missing-evidence behavior, approval state, read-only response mode, read-only fixture connectors, validation and seeded regression cases. The in-product evaluation suite covers incident response time, enterprise support SLA, procurement approval, inventory replenishment and secure access policy. It passes only when the expected source is retrieved and every required answer term appears.
+
+Verified on the deployed sandbox: health endpoint returned HTTP 200; incident execution returned cited sources and a pending review; review approval appeared in the audit log; all five regression cases passed; a fictional document was created, persisted after reload and removed. The MCP stdio server initialized and enumerated three tools.
 
 These are deterministic smoke/regression checks, not evidence of LLM reliability, safety or production SLA. For a real customer deployment, build a consented evaluation corpus with domain experts, measure recall@k, grounded-answer accuracy, citation validity, refusal rate for missing evidence, latency percentiles, token cost and approval outcomes. Run model-specific attack simulations, tool authorization tests and versioned release gates before connecting live systems.
 

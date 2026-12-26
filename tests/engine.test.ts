@@ -1,0 +1,11 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {retrieve,demoRun,grade,validateRun,readTool} from '../lib/engine';
+import {agents,documents,evalCases} from '../lib/seed';
+test('retrieval ranks matching policy',()=>assert.equal(retrieve('P1 critical service outage',documents)[0].id,'DOC-101'));
+test('no match fails closed',()=>assert.match(demoRun('zebra astrophysics',agents[3],documents).answer,/Insufficient evidence/));
+test('approval gate and trace',()=>{const r=demoRun('purchase requests of 5000',agents[2],documents);assert.equal(r.status,'review');assert.equal(r.traces.at(-1)?.status,'waiting');assert.equal(r.mode,'demo');assert.ok(r.sources.length);});
+test('read-only knowledge response',()=>assert.equal(demoRun('employee access',agents[3],documents).status,'completed'));
+test('connector is read-only',()=>assert.equal(readTool(agents[0])?.readOnly,true));
+test('invalid input and oversized payload rejected',()=>{assert.throws(()=>validateRun({query:'',agent:agents[0],docs:documents}));assert.throws(()=>validateRun({query:'abc',agent:agents[0],docs:Array(41).fill(documents[0])}));assert.throws(()=>validateRun({query:'abc',agent:{...agents[0],enabled:false},docs:documents}));});
+test('all seeded evaluation cases pass',()=>{for(const c of evalCases){const a=agents.find(x=>x.id===c.agentId)!;assert.equal(grade(c,demoRun(c.query,a,documents)).passed,true,c.name)}});

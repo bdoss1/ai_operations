@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {POST as run} from '../app/api/run/route';
+import {POST as evaluate} from '../app/api/evaluate/route';
+import {GET as health} from '../app/api/health/route';
+import {agents,documents} from '../lib/seed';
+const request=(body:unknown)=>new Request('http://localhost/api/run',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+test('health returns sandbox capability',async()=>{const res=health();assert.equal(res.status,200);assert.equal((await res.json()).status,'ok')});
+test('run API returns grounded result and review state',async()=>{const res=await run(request({query:'P1 critical service outage',agent:agents[0],docs:documents,mode:'demo'}));assert.equal(res.status,200);const data=await res.json();assert.equal(data.status,'review');assert.equal(data.sources[0].id,'DOC-101');assert.match(data.answer,/15 minutes/)});
+test('live mode rejects unauthenticated caller',async()=>{const res=await run(request({query:'P1 critical service outage',agent:agents[0],docs:documents,mode:'openai'}));assert.equal(res.status,403)});
+test('bad request rejected',async()=>{const res=await run(request({query:'',agent:agents[0],docs:documents}));assert.equal(res.status,400)});
+test('evaluation API returns all seeded regression cases',async()=>{const res=await evaluate(request({docs:documents}));assert.equal(res.status,200);const d=await res.json();assert.equal(d.results.length,5);assert.equal(d.results.filter((x:{passed:boolean})=>x.passed).length,5)});

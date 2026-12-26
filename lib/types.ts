@@ -1,0 +1,9 @@
+export type Document = {id:string; title:string; category:string; content:string; updated:string};
+export type Agent = {id:string; name:string; description:string; domain:string; instructions:string; approval:boolean; enabled:boolean; tool:'none'|'tickets'|'inventory'};
+export type Source = {id:string;title:string;excerpt:string;score:number};
+export type Trace = {name:string; status:'completed'|'waiting'|'failed'; ms:number; detail:string};
+export type Run = {id:string;agentId:string;agentName:string;query:string;answer:string;sources:Source[];traces:Trace[];status:'completed'|'review'|'approved'|'rejected'|'failed';created:string;duration:number;mode:'demo'|'openai'|'anthropic';usage?:{input:number;output:number};reviewNote?:string};
+export type Audit = {id:string;action:string;target:string;at:string;detail:string};
+export type EvalCase = {id:string;name:string;query:string;expectedSource:string;terms:string[];agentId:string};
+export type EvalResult = {id:string;name:string;passed:boolean;sourceFound:boolean;termsFound:number;termsTotal:number;duration:number;answer:string};
+export type State = {docs:Document[];agents:Agent[];runs:Run[];audit:Audit[];evals:EvalResult[];evalDate:string|null};
